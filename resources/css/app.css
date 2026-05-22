@@ -1,0 +1,141 @@
+@import "tailwindcss";
+@variant dark (&:where(.dark, .dark *));
+
+/* ═══════════════════════════════════════════
+   CSS VARIABLES — warna kustom dari database
+═══════════════════════════════════════════ */
+.btn-primary {
+  background-color: var(--color-primary) !important;
+}
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+.sidebar-active {
+  background-color: var(--color-primary) !important;
+}
+
+/* ═══════════════════════════════════════════
+   SCROLLBAR — hidden tapi tetap scrollable
+═══════════════════════════════════════════ */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+
+/* ═══════════════════════════════════════════
+   TRANSITIONS — semua elemen smooth
+═══════════════════════════════════════════ */
+*, *::before, *::after {
+  transition-property: background-color, border-color, color, box-shadow, transform, opacity, filter;
+  transition-duration: 150ms;
+  transition-timing-function: ease;
+}
+/* Kecualikan animasi spinner agar tidak kena override */
+.animate-spin { transition: none !important; }
+.animate-pulse { transition: none !important; }
+.animate-ping { transition: none !important; }
+
+/* ═══════════════════════════════════════════
+   HOVER EFFECTS — global
+═══════════════════════════════════════════ */
+
+/* Card / Panel — lift + shadow saat hover */
+.bg-white:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+}
+.dark .bg-gray-800:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Button klik — press effect */
+button:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+/* Button solid — brightness hover */
+.bg-blue-600:hover,
+.bg-blue-700:hover   { filter: brightness(1.1); }
+.bg-green-600:hover  { filter: brightness(1.1); }
+.bg-red-600:hover    { filter: brightness(1.1); }
+.bg-violet-600:hover { filter: brightness(1.1); }
+.bg-amber-600:hover  { filter: brightness(1.1); }
+.bg-teal-600:hover   { filter: brightness(1.1); }
+.bg-rose-600:hover   { filter: brightness(1.1); }
+
+/* Sidebar nav — geser kanan saat hover */
+nav a:hover,
+nav button:hover {
+  transform: translateX(2px);
+}
+
+/* Icon button — scale saat hover */
+.p-1\.5.rounded-lg:hover,
+.p-2.rounded-lg:hover {
+  transform: scale(1.12);
+}
+
+/* Input focus — glow biru */
+input:focus,
+textarea:focus,
+select:focus {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  outline: none;
+}
+.dark input:focus,
+.dark textarea:focus,
+.dark select:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* Link — opacity hover */
+a:hover {
+  opacity: 0.85;
+}
+
+/* Tabel row — sudah handled Tailwind hover:bg */
+
+/* ═══════════════════════════════════════════
+   DARK MODE — global overrides
+═══════════════════════════════════════════ */
+.dark body {
+  background-color: #111827;
+  color: #f9fafb;
+}
+
+.dark .bg-gray-50 { background-color: #111827 !important; }
+.dark .bg-white   { background-color: #1f2937 !important; }
+
+.dark .border-gray-100 { border-color: #2d3748 !important; }
+.dark .border-gray-200 { border-color: #374151 !important; }
+.dark .border-gray-300 { border-color: #4b5563 !important; }
+
+.dark .text-gray-900 { color: #f9fafb !important; }
+.dark .text-gray-800 { color: #f3f4f6 !important; }
+.dark .text-gray-700 { color: #e5e7eb !important; }
+.dark .text-gray-600 { color: #d1d5db !important; }
+.dark .text-gray-500 { color: #9ca3af !important; }
+.dark .text-gray-400 { color: #6b7280 !important; }
+
+.dark input,
+.dark textarea,
+.dark select {
+  background-color: #374151 !important;
+  border-color: #4b5563 !important;
+  color: #f9fafb !important;
+}
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #6b7280 !important;
+}
+
+.dark .hover\:bg-gray-50:hover  { background-color: #ffffff08 !important; }
+.dark .hover\:bg-gray-100:hover { background-color: #ffffff10 !important; }
+
+.dark .divide-y        > * + *,
+.dark .divide-gray-50  > * + *,
+.dark .divide-gray-100 > * + * {
+  border-color: transparent !important;
+}
